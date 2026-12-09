@@ -6,7 +6,7 @@ import { ChatView } from "@/components/chat/ChatView";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Титька AI — школьный ИИ-помощник" },
+      { title: "Титька AI — ИИ-помощник" },
       {
         name: "description",
         content:
