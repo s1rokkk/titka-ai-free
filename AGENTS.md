@@ -1,0 +1,39 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `add_connector` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
+## Project rules
+- Chats live only in the browser: chat list in localStorage, messages in IndexedDB, both through `src/lib/chat-store.ts`. Why: the owner wants no accounts and no server-side history.
+- Each chat has its own page (`/c/$chatId`); `/` is a new empty chat that gets its id on the first message. Why: reloads must restore the same chat.
+- Model calls go only through `src/routes/api/chat.ts` → `src/lib/chat.server.ts` (Lovable AI Gateway SDK, NDJSON delta stream). Why: keeps the key and prompt on the server.
+- Request and attachment rules live in `src/lib/chat-schema.ts` and are enforced on both the message box and the server. Why: one source of truth for limits.
+- Chat UI is composed from AI Elements in `src/components/ai-elements`; the message box uses inline addons (＋ left, send right) instead of a footer. Why: the owner asked for a single pill-shaped bar.
+- The service worker comes from `vite-plugin-pwa` and is registered only by `src/lib/register-sw.ts`. Why: previews and frames must never get one.
+- Colours are monochrome oklch tokens in `src/styles.css`; no hue anywhere. Why: strict black-and-white brand.
