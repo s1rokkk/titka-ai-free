@@ -114,7 +114,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
-              className="glass fixed inset-y-0 left-0 z-50 rounded-r-3xl md:hidden"
+              className="glass fixed inset-y-0 left-0 z-50 rounded-r-3xl pt-[env(safe-area-inset-top)] md:hidden"
               initial={{ x: -300 }}
               animate={{ x: 0 }}
               exit={{ x: -300 }}
@@ -127,7 +127,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </AnimatePresence>
 
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <header className="grid h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-1.5 px-3">
+        <header className="grid min-h-14 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-1.5 px-3 pt-[env(safe-area-inset-top)]">
           <button
             type="button"
             onClick={toggleSidebar}
